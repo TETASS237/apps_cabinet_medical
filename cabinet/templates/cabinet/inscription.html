@@ -1,0 +1,16 @@
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+<div class="card">
+  <h2>Inscription</h2>
+  <p>Crée ton compte pour prendre rendez-vous</p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">S'inscrire</button>
+  </form>
+
+  <p>Déjà un compte ? <a href="{% url 'login' %}">Connecte-toi ici</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'cabinet/base.html' %}
+{% block content %}
+<div class="apropos-page">
+  <h2>🏥 À propos de notre clinique</h2>
+
+  <div class="clinique-card">
+    <h3>Clinique Sainte localhost</h3>
+    <p>📍 Yaoundé, quartier Bastos, en face de l'hôpital général</p>
+    <p>🕐 Lun - Sam : 08h - 18h</p>
+    <p>Notre clinique vous accueille pour des consultations générales, pédiatrie, gynécologie, cardiologie et bien plus.</p>
+    <p>Cette application MboaDoc. vous permet de prendre rendez-vous avec nos médecins, sans vous déplacer.</p>
+  </div>
+
+  <h2 class="titre-secretaires">📞 Nos secrétaires à appeler</h2>
+
+  <div class="secretaires-grid">
+    {% for sec in secretaires %}
+    <div class="secretaire-card">
+      <div class="avatar">👩</div>
+      <b>{{ sec.user.first_name }} {{ sec.user.last_name }}</b><br>
+      <span>Secrétaire</span><br>
+      <a class="btn-appel" href="tel:{{ sec.telephone }}">📞 Appeler {{ sec.telephone }}</a>
+    </div>
+    {% empty %}
+    <p>Aucune secrétaire pour le moment.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

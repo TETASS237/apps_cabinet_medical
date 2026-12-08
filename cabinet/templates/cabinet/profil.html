@@ -1,0 +1,32 @@
+{% extends 'cabinet/base.html' %}
+{% load static %}
+
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'cabinet/style.css' %}">
+<div class="profil-container">
+    <div class="profil-card">
+        <div class="profil-avatar">
+            {{ user.username|first|upper }}
+        </div>
+        <h2 class="profil-nom">{{ user.first_name }} {{ user.last_name }}</h2>
+        <p class="profil-username">@{{ user.username }}</p>
+        <div class="profil-infos">
+            <p><span>Email :</span> {{ user.email }}</p>
+            <p><span>Prénom :</span> {{ user.first_name }}</p>
+            <p><span>Nom :</span> {{ user.last_name }}</p>
+            {% if medecin %}
+            <p><span>Spécialité :</span> {{ medecin.specialite }}</p>
+            <p><span>Numéro d'ordre :</span> {{ medecin.numero_ordre }}</p>
+           
+            <p><span>Description :</span> {{ medecin.description }}</p>
+            {% endif %}
+            <p><span>Compte créé le :</span> {{ user.date_joined|date:"d/m/Y" }}</p>
+            {% if medecin %}
+            <a href="/modifier-profil/" style="display:block;text-align:center;background:#2563eb;color:white;padding:10px;border-radius:8px;margin-top:10px;text-decoration:none;">Modifier mes informations / photo</a>
+            {% endif %}
+        </div>
+        <a href="{% url 'mes_rdv' %}" class="profil-bouton">Voir mes rendez-vous</a>
+    </div>
+</div>
+{% endblock %}

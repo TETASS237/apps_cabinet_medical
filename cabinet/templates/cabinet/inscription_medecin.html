@@ -1,0 +1,11 @@
+{% extends 'cabinet/base.html' %}
+{% block content %}
+<h1>Je suis médecin - Créer mon compte</h1>
+<p>Envoie ta photo et ton diplôme. On vérifie et on te valide.</p>
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{{ form.as_p }}
+<button class="btn" type="submit">Créer mon compte médecin</button>
+</form>
+<p><a href="/inscription/">Je suis plutôt patient →</a></p>
+{% endblock %}

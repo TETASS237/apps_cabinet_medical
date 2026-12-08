@@ -1,0 +1,155 @@
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb}
+header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-size:24px;font-weight:900;text-decoration:none;letter-spacing:-0.5px}
+.logo .vert{color:#007A5E}
+.logo .rouge{color:#CE1126}
+.logo .jaune{color:#FCD116}
+nav{display:flex;align-items:center;gap:15px}
+nav a{text-decoration:none;color:#333;font-weight:bold}
+.btn{background:#0d7ad6;color:#fff !important;padding:8px 14px;border-radius:20px}
+.container{max-width:1000px;margin:20px auto;padding:0 15px}
+.user-menu{position:relative}
+.user-btn{background:#eef4ff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:15px}
+.dropdown{display:none;position:absolute;right:0;top:40px;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.15);border-radius:12px;width:220px;overflow:hidden}
+.dropdown a{display:block;padding:12px 15px;color:#333;text-decoration:none;border-bottom:1px solid #f0f0f0}
+.dropdown a:hover{background:#f4f7fb}
+.dropdown a:last-child{color:red;border-bottom:none}
+.show{display:block}
+.badge{font-size:11px;background:#00b894;color:#fff;padding:2px 7px;border-radius:10px;margin-left:5px}
+input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ddd;border-radius:8px}
+.card{background:#fff;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:15px}
+
+
+.profil-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.profil-card {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.profil-avatar {
+    width: 90px;
+    height: 90px;
+    background: #0d6efd;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+}
+
+.profil-nom {
+    margin: 0;
+    font-size: 24px;
+}
+
+.profil-username {
+    color: gray;
+    margin-top: 5px;
+}
+
+.profil-infos {
+    text-align: left;
+    margin: 25px 0;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.profil-infos p {
+    margin: 10px 0;
+}
+
+.profil-infos span {
+    font-weight: bold;
+}
+
+.profil-bouton {
+    display: block;
+    background: #0d6efd;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+
+.home { max-width: 1000px; margin: 0 auto; font-family: Arial, sans-serif; padding: 20px; }
+.hero { text-align: center; padding: 40px 20px 20px; }
+.hero h1 { font-size: 34px; color: #1a3a5c; margin-bottom: 10px; }
+.hero p { color: #777; font-size: 16px; }
+.steps { display: flex; gap: 12px; justify-content: center; margin: 25px 0 35px; }
+.step { background: #e8f0fe; color: #1a3a5c; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.card { background: white; padding: 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+.icon { width: 55px; height: 55px; background: #e8f0fe; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 15px; }
+.card h3 { margin: 0 0 8px; color: #1a3a5c; font-size: 20px; }
+.card p { color: #888; font-size: 14px; margin: 0 0 18px; }
+.btn-doc { display: inline-block; padding: 10px 18px; background: #1a8cff; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 14px; }
+
+
+ MES RENDEZ-VOUS
+.mes-rdv-box { max-width: 900px; margin: 30px auto; font-family: Arial, sans-serif; padding: 0 15px; }
+.mes-rdv-box h2 { color: #1a3a5c; font-size: 28px; margin-bottom: 5px; }
+.mes-rdv-box .subtitle { color: #777; margin-bottom: 25px; }
+.rdv-card2 { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #28a745; }
+.rdv-card2.en-attente { border-left-color: #ffc107; }
+.rdv-card2.annule { border-left-color: #dc3545; }
+.rdv-card2 b { color: #1a3a5c; font-size: 17px; }
+.rdv-card2 small { color: #888; }
+.badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.badge-confirme { background: #d4edda; color: #155724; }
+.badge-attente { background: #fff3cd; color: #856404; }
+.badge-annule { background: #f8d7da; color: #721c24; }
+.btn { padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; display: inline-block; }
+.btn-confirm { background: #28a745; color: white; }
+.btn-annul { background: #fff; color: #dc3545; border: 1px solid #dc3545; }
+.btn-accueil { display: inline-block; margin-top: 20px; padding: 10px 18px; background: #1a3a5c; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; }
+
+
+/* gérer RDV */
+
+/* 
+.gerer-box { max-width: 1000px; margin: 30px auto; font-family: Arial, sans-serif; }
+.gerer-box h2 { color: #1a3a5c; font-size: 28px; margin-bottom: 5px; }
+.gerer-box p.subtitle { color: #777; margin-bottom: 25px; }
+.gerer-box table.rdv-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.gerer-box table.rdv-table th { background: #1a3a5c; color: white; padding: 14px 12px; text-align: left; font-size: 13px; }
+.gerer-box table.rdv-table td { padding: 14px 12px; border-bottom: 1px solid #eee; font-size: 14px; color: #333; }
+.gerer-box .badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.gerer-box .badge-confirme { background: #d4edda; color: #155724; }
+.gerer-box .badge-attente { background: #fff3cd; color: #856404; }
+.gerer-box .badge-annule { background: #f8d7da; color: #721c24; }
+.gerer-box .btn { padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; display: inline-block; }
+.gerer-box .btn-confirm { background: #28a745; color: white; }
+.gerer-box .btn-annul { background: #fff; color: #dc3545; border: 1px solid #dc3545; }
+.gerer-box .empty { text-align: center; padding: 50px; background: white; border-radius: 12px; color: #777; } */
+
+
+/* A PROPOS  */
+.apropos-page { max-width: 900px; margin: 30px auto; font-family: Arial, sans-serif; padding: 0 15px; }
+.apropos-page h2 { color: #1a3a5c; font-size: 28px; }
+.apropos-page .clinique-card { background: white; padding: 22px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); margin-bottom: 15px; }
+.apropos-page .clinique-card h3 { margin: 0 0 10px; color: #1a3a5c; }
+.apropos-page .clinique-card p { color: #555; margin: 6px 0; line-height: 1.6; }
+.apropos-page .titre-secretaires { margin-top: 35px; }
+.apropos-page .secretaires-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+.apropos-page .secretaire-card { background: #e8f0fe; padding: 18px; border-radius: 12px; text-align: center; }
+.apropos-page .secretaire-card .avatar { font-size: 32px; margin-bottom: 8px; }
+.apropos-page .secretaire-card b { color: #1a3a5c; font-size: 16px; }
+.apropos-page .secretaire-card span { color: #777; font-size: 13px; }
+.apropos-page .btn-appel { display: inline-block; margin-top: 12px; padding: 10px 16px; background: #28a745; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; }

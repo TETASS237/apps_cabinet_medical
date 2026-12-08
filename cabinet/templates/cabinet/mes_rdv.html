@@ -1,0 +1,39 @@
+{% extends 'cabinet/base.html' %}
+{% block content %}
+<div class="mes-rdv-box">
+  <h2>📅 Mes rendez-vous</h2>
+  <p class="subtitle">{{ rdvs|length }} rendez-vous</p>
+
+  {% for rdv in rdvs %}
+  <div class="rdv-card2 {% if rdv.statut == 'en_attente' %}en-attente{% elif rdv.statut == 'annule' %}annule{% endif %}">
+    <div>
+      {% if user.medecin %}
+        <b>🧑 {{ rdv.patient.first_name }} {{ rdv.patient.last_name }}</b> <small>(@{{ rdv.patient.username }})</small><br>
+      {% else %}
+        <b>🩺 Dr {{ rdv.medecin.user.first_name }} {{ rdv.medecin.user.last_name }}</b><br>
+      {% endif %}
+      <small>📅 {{ rdv.date }} - 💬 {{ rdv.motif }}</small><br>
+      {% if user.medecin and rdv.statut == 'en_attente' %}
+        <a class="btn btn-confirm" href="{% url 'confirmer_rdv' rdv.id %}">✅ Confirmer</a>
+        <a class="btn btn-annul" href="{% url 'refuser_rdv' rdv.id %}">❌ Refuser</a>
+      {% endif %}
+    </div>
+    <div>
+      {% if rdv.statut == 'confirme' %}
+        <span class="badge badge-confirme">● Confirmé</span>
+      {% elif rdv.statut == 'annule' %}
+        <span class="badge badge-annule">● Annulé</span>
+      {% else %}
+        <span class="badge badge-attente">● En attente</span>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <p>Tu n'as pas encore de rendez-vous.</p>
+  {% endfor %}
+
+  {% if not user.medecin %}
+    <a class="btn-accueil" href="{% url 'accueil' %}">+ Prendre un autre rendez-vous</a>
+  {% endif %}
+</div>
+{% endblock %}

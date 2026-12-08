@@ -1,0 +1,40 @@
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+<style>
+  .patients-box { max-width: 950px; margin: 30px auto; font-family: Arial, sans-serif; }
+  .patients-box h2 { color: #1a3a5c; font-size: 28px; margin-bottom: 5px; }
+  .patients-box p.subtitle { color: #777; margin-bottom: 25px; }
+  .patients-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .patient-card { background: white; padding: 22px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); text-align: center; }
+  .patient-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+  .avatar { width: 70px; height: 70px; background: #e8f0fe; color: #1a3a5c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; margin: 0 auto 12px; }
+  .patient-card h3 { margin: 0; color: #1a3a5c; font-size: 18px; }
+  .patient-card small { color: #888; }
+  .patient-card p { color: #555; font-size: 14px; margin: 12px 0 0; }
+  .btn-retour { display: inline-block; margin-top: 25px; padding: 10px 18px; background: #1a3a5c; color: white; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: bold; }
+  .empty { text-align: center; padding: 50px; background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); color: #888; }
+</style>
+
+<div class="patients-box">
+  <h2>👥 Mes patients</h2>
+  <p class="subtitle">{{ patients|length }} patient(s) au total</p>
+
+  {% if patients %}
+  <div class="patients-grid">
+    {% for patient in patients %}
+    <div class="patient-card">
+      <div class="avatar">{{ patient.first_name|first|upper }}{{ patient.last_name|first|upper }}</div>
+      <h3>{{ patient.first_name }} {{ patient.last_name }}</h3>
+      <small>@{{ patient.username }}</small>
+      <p><a href="mailto:{{ patient.email }}" style="color: #555; text-decoration: none;">✉️ {{ patient.email }}</a></p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">Aucun patient pour le moment.</div>
+  {% endif %}
+
+  <a class="btn-retour" href="{% url 'profil' %}">← Retour au profil</a>
+</div>
+{% endblock %}

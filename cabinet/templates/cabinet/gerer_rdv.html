@@ -1,0 +1,68 @@
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+<style>
+  
+  .gerer-box { max-width: 1000px; margin: 30px auto; font-family: Arial, sans-serif; }
+  .gerer-box h2 { color: #1a3a5c; font-size: 28px; margin-bottom: 5px; }
+  .gerer-box p.subtitle { color: #777; margin-bottom: 25px; }
+  table.rdv-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  table.rdv-table th { background: #1a3a5c; color: white; padding: 14px 12px; text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  table.rdv-table td { padding: 14px 12px; border-bottom: 1px solid #eee; font-size: 14px; color: #333; }
+  table.rdv-table tr:hover td { background: #f8fbff; }
+  .badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+  .badge-confirme { background: #d4edda; color: #155724; }
+  .badge-attente { background: #fff3cd; color: #856404; }
+  .badge-annule { background: #f8d7da; color: #721c24; }
+  .btn { padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; display: inline-block; }
+  .btn-confirm { background: #28a745; color: white; }
+  .btn-annul { background: #fff; color: #dc3545; border: 1px solid #dc3545; }
+  .btn-confirm:hover { background: #218838; }
+  .btn-annul:hover { background: #dc3545; color: white; }
+  .empty { text-align: center; padding: 50px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); color: #888; }  
+</style>
+<div class="gerer-box">
+  <h2>📅 Gérer les rendez-vous</h2>
+  <p class="subtitle">Tous les rendez-vous de tous les médecins</p>
+
+  {% if rdvs %}
+  <table class="rdv-table">
+    <tr>
+      <th>Patient</th>
+      <th>Médecin</th>
+      <th>Date</th>
+      <th>Motif</th>
+      <th>Statut</th>
+      <th>Action</th>
+    </tr>
+    {% for rdv in rdvs %}
+    <tr>
+      <td><b>{{ rdv.patient.first_name }} {{ rdv.patient.last_name }}</b><br><small style="color:#888">@{{ rdv.patient.username }}</small></td>
+      <td>Dr {{ rdv.medecin.user.first_name }} {{ rdv.medecin.user.last_name }}</td>
+      <td>{{ rdv.date }}</td>
+      <td>{{ rdv.motif }}</td>
+      <td>
+        {% if rdv.statut == 'confirme' %}
+          <span class="badge badge-confirme">● Confirmé</span>
+        {% elif rdv.statut == 'annule' %}
+          <span class="badge badge-annule">● Annulé</span>
+        {% else %}
+          <span class="badge badge-attente">● En attente</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if rdv.statut == 'en_attente' %}
+          <a class="btn btn-confirm" href="{% url 'confirmer_rdv' rdv.id %}">✅ Confirmer</a>
+        {% endif %}
+        {% if rdv.statut != 'annule' %}
+          <a class="btn btn-annul" href="{% url 'refuser_rdv' rdv.id %}">❌ Annuler</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">Aucun rendez-vous pour le moment.</div>
+  {% endif %}
+</div>
+{% endblock %}

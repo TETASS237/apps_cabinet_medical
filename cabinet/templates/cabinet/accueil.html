@@ -1,0 +1,25 @@
+{% extends 'cabinet/base.html' %}
+{% block content %}
+<div class="home">
+  <div class="hero">
+    <h1>Choisissez une spécialité</h1>
+    <p>Réservez votre rendez-vous en 3 clics.</p>
+    <div class="steps">
+      <span class="step">1️⃣ Choisir</span>
+      <span class="step">2️⃣ Réserver</span>
+      <span class="step">3️⃣ Être confirmé</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    {% for s in specialites %}
+    <div class="card">
+      <div class="icon">{{ s.icone }}</div>
+      <h3>{{ s.nom }}</h3>
+      <p>{{ s.description }}<br>⏱️ {{ s.duree_consultation }} min - Consultation</p>
+      <a class="btn-doc" href="/specialite/{{ s.id }}/">Voir les médecins →</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MboaDoc</title>
+<link rel="stylesheet" href="{% static 'cabinet/style.css' %}">
+</head>
+<body>
+<header>
+<a href="/" class="logo"><span class="vert">Mboa</span><span class="rouge">Doc</span><span class="jaune">.</span> 🩺</a>
+<nav>
+  <a href="{% url 'apropos' %}">À propos</a>
+{% if user.is_authenticated %}
+  <div class="user-menu">
+  <button class="user-btn" onclick="document.getElementById('menu').classList.toggle('show')">
+    {% if user.is_superuser or user.is_staff %}
+      👑 {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %} <span class="badge">ADMIN</span>   ☰
+    {% elif user.medecin %}
+      👨‍⚕️ Dr {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %}  ☰
+    {% elif user.secretaire %}
+      💼 {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %} <span class="badge">SECRETAIRE</span>   ☰
+    {% else %}
+      👤 {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %}   ☰
+    {% endif %}
+  </button>
+  <div id="menu" class="dropdown">
+    {% if user.is_superuser or user.is_staff %}
+      <a href="/admin/">⚙️ Panneau Admin</a>
+      <a href="/mes-rendez-vous/">📅 Tous les rendez-vous</a>
+    {% elif user.medecin %}
+      <a href="/profil-medecin/">👨‍⚕️ Mon profil medecin</a>
+      <a href="/mes-rendez-vous/">📅 Mes rendez-vous</a>
+      <a href="/mes-patients/">🩺 Mes patients</a>
+    {% elif user.profil.role == 'secretaire' or user.secretaire %}
+      <a href="/tableau-secretaire/">📊 Tableau de bord</a>
+      <a href="{% url 'gerer_rdv' %}">Gérer rendez-vous</a>
+      <a href="/mes-patients/">🩺 Gerer les patients</a>
+    {% else %}
+      <a href="/profil/">👤 Mon profil</a>
+      <a href="/mes-rendez-vous/">📅 Mes rendez-vous</a>
+    {% endif %}
+   <form method="post" action="{% url 'logout' %}" style="display:inline;">
+    {% csrf_token %}
+  <button type="submit" style="background:none;border:none;color:red;cursor:pointer;">Déconnexion</button>
+</form>
+  </div>
+  </div>
+{% else %}
+<a href="/accounts/login/">Connexion</a>
+<a href="/inscription/">Inscription</a>
+<a href="/inscription-medecin/" class="btn">Je suis Medecin</a>
+{% endif %}
+</nav>
+</header>
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+<script>
+window.onclick = function(e){
+  if(!e.target.matches('.user-btn')){
+    var m = document.getElementById('menu');
+    if(m && m.classList.contains('show')) m.classList.remove('show');
+  }
+}
+</script>
+</body>
+</html>

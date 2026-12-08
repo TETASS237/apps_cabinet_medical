@@ -1,0 +1,23 @@
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+<div class="card">
+  <h2>Prendre rendez-vous</h2>
+  <p>Avec le <b>Dr {{ medecin.user.first_name }} {{ medecin.user.last_name }}</b></p>
+  <p>Spécialité : {{ medecin.specialite.nom }} - Ville : {{ medecin.ville }}</p>
+{% if form.errors %}
+  <div style="background:#ffdddd; padding:10px; border:1px solid red;">
+    {{ form.errors }}
+  </div>
+{% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Confirmer le rendez-vous</button>
+  </form>
+
+  <br>
+  <a href="{% url 'accueil' %}">← Annuler et retourner à l'accueil</a>
+</div>
+{% endblock %}

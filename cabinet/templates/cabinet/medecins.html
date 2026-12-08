@@ -1,0 +1,38 @@
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+<div class="card">
+
+
+  {% if medecins %}
+  {% for medecin in medecins %}
+<div class="medecin-card">
+
+  {% if medecin.photo %}
+    <img src="{{ medecin.photo.url }}" style="width:200px;height:200px;border-radius:50%;object-fit:cover;">
+  {% else %}
+    <img src="https://via.placeholder.com/120" style="width:200px;height:200px;border-radius:50%;">
+  {% endif %}
+
+  <h3>Dr {{ medecin.user.first_name }} {{ medecin.user.last_name }}</h3>
+  <p><b>Spécialité :</b> {{ medecin.specialite }}</p>
+  
+
+  {% if medecin.description %}
+    <p><b>Description :</b> {{ medecin.description }}</p>
+  {% else %}
+    <p style="color:grey;">Aucune description pour le moment.</p>
+  {% endif %}
+
+  <a href="{% url 'reserver' medecin.user.id %}">Prendre rendez-vous</a>
+</div>
+{% endfor %}
+   
+  {% else %}
+    <p>Aucun médecin pour cette spécialité pour le moment.</p>
+  {% endif %}
+
+  <br>
+  <a href="{% url 'accueil' %}">← Retour à l'accueil</a>
+</div>
+{% endblock %}
